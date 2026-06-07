@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoGaragem — Portal do Veículo</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body class="landing-page">
+  <header class="app-header landing-header">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span>🚗</span> AutoGaragem
+      </a>
+    </div>
+  </header>
+
+  <main class="container landing-main">
+    <section class="landing-hero">
+      <div class="landing-hero-text">
+        <h1>Seu histórico automotivo, em um só lugar</h1>
+        <p>Acompanhe manutenções, pressão dos pneus, abastecimentos e serviços dos seus veículos. Crie sua conta e gerencie toda a garagem na nuvem.</p>
+        <ul class="landing-features">
+          <li>📊 Dashboard de custos consolidado</li>
+          <li>🛞 Pressão dos pneus e taxa de vazamento</li>
+          <li>🔄 Pneus montados (marca, medida, posição)</li>
+          <li>🛢️ Controle de troca de óleo</li>
+          <li>📄 Documentos, IPVA e licenciamento</li>
+          <li>🚨 Multas de trânsito</li>
+          <li>🪪 CNH e motoristas</li>
+          <li>⛽ Abastecimentos e consumo</li>
+          <li>🔧 Serviços e peças de revisão</li>
+        </ul>
+      </div>
+
+      <section class="card login-card">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Entrar</button>
+          <button type="button" class="auth-tab" data-auth-tab="registro">Criar conta</button>
+        </div>
+
+        <div data-auth-panel="login">
+          <h2>Bem-vindo de volta</h2>
+          <p class="text-secondary" style="margin-bottom: 1.25rem;">Acesse sua garagem</p>
+          <form id="form-login">
+            <div class="form-group">
+              <label for="login-email">E-mail</label>
+              <input type="email" id="login-email" placeholder="seu@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="login-senha">Senha</label>
+              <input type="password" id="login-senha" placeholder="••••••" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+          </form>
+        </div>
+
+        <div data-auth-panel="registro" hidden>
+          <h2>Criar conta</h2>
+          <p class="text-secondary" style="margin-bottom: 1.25rem;">Cadastre-se para gerenciar seus veículos</p>
+          <form id="form-registro">
+            <div class="form-group">
+              <label for="reg-nome">Nome</label>
+              <input type="text" id="reg-nome" placeholder="Seu nome" autocomplete="name" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-email">E-mail</label>
+              <input type="email" id="reg-email" placeholder="seu@email.com" autocomplete="email" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-senha">Senha</label>
+              <input type="password" id="reg-senha" placeholder="Mínimo 6 caracteres" autocomplete="new-password" minlength="6" required>
+            </div>
+            <div class="form-group">
+              <label for="reg-senha-conf">Confirmar senha</label>
+              <input type="password" id="reg-senha-conf" placeholder="Repita a senha" autocomplete="new-password" minlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+          </form>
+        </div>
+
+        <div id="error-msg" class="error-msg" hidden style="margin-top: 1rem;"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    AutoGaragem — Portal de manutenção e histórico automotivo
+  </footer>
+
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

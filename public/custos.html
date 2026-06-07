@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custos — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header"><div class="container"><a href="portal.html" class="logo"><span>🚗</span> AutoGaragem</a></div></header>
+  <main class="container">
+    <a href="portal.html" class="back-link">← Voltar ao portal</a>
+    <div class="modulo-page-header">
+      <h1>📊 Custos & Estatísticas</h1>
+      <p class="text-secondary">Visão consolidada de gastos — inspirado no Gestão de Frota</p>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <label for="sel-ano">Ano: </label>
+      <select id="sel-ano"></select>
+    </div>
+    <section class="stats-grid" style="margin-bottom:1.5rem;">
+      <div class="stat-card"><span class="stat-label">Total <span id="custos-ano"></span></span><span class="stat-value" id="custos-total">—</span></div>
+      <div class="stat-card"><span class="stat-label">KM percorridos</span><span class="stat-value" id="custos-km">—</span></div>
+      <div class="stat-card"><span class="stat-label">Custo / KM</span><span class="stat-value" id="custos-km-valor">—</span></div>
+      <div class="stat-card"><span class="stat-label">Consumo médio</span><span class="stat-value" id="custos-consumo">—</span></div>
+    </section>
+    <section class="custos-grid" id="custos-grid"></section>
+  </main>
+  <footer>AutoGaragem</footer>
+  <script type="module" src="js/custos.js"></script>
+</body>
+</html>

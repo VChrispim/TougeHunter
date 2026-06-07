@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peças de Revisão — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a href="portal.html" class="logo"><span>🚗</span> AutoGaragem</a>
+    </div>
+  </header>
+  <main class="container">
+    <a href="portal.html" class="back-link">← Voltar ao portal</a>
+    <div class="modulo-page-header">
+      <h1>⚙️ Peças de Revisão</h1>
+      <p class="text-secondary">Filtros, freios, correias e itens trocados na manutenção</p>
+    </div>
+    <section class="card" id="pecas-resumo"></section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Registrar peça trocada</h2>
+      <form id="form-pecas">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pc-data">Data da troca</label>
+            <input type="date" id="pc-data" required>
+          </div>
+          <div class="form-group">
+            <label for="pc-km">KM (opcional)</label>
+            <input type="number" id="pc-km" min="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pc-categoria">Categoria</label>
+            <select id="pc-categoria" required>
+              <option value="">Selecione…</option>
+              <option value="filtros">Filtros</option>
+              <option value="freios">Freios</option>
+              <option value="correias">Correias</option>
+              <option value="velas">Velas</option>
+              <option value="suspensao">Suspensão</option>
+              <option value="fluidos">Fluidos</option>
+              <option value="eletrica">Elétrica</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pc-nome">Peça trocada</label>
+            <input type="text" id="pc-nome" placeholder="Ex: Filtro de óleo, Pastilha dianteira" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pc-marca">Marca (opcional)</label>
+            <input type="text" id="pc-marca">
+          </div>
+          <div class="form-group">
+            <label for="pc-valor">Valor R$ (opcional)</label>
+            <input type="number" id="pc-valor" min="0" step="0.01">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pc-prox-km">Próxima troca KM (opcional)</label>
+            <input type="number" id="pc-prox-km" min="0">
+          </div>
+          <div class="form-group">
+            <label for="pc-prox-data">Próxima troca data (opcional)</label>
+            <input type="date" id="pc-prox-data">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Histórico</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Data</th><th>Categoria</th><th>Peça</th><th>KM</th><th>Próxima</th></tr></thead>
+          <tbody id="pecas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer>AutoGaragem</footer>
+  <script type="module" src="js/pecas.js"></script>
+</body>
+</html>

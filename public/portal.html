@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a href="portal.html" class="logo">
+        <span>🚗</span> AutoGaragem
+      </a>
+      <div class="header-actions">
+        <a href="garagem.html" class="btn btn-secondary btn-sm">← Garagem</a>
+        <button id="btn-sair" class="btn btn-secondary btn-sm">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="portal-error" class="error-msg" hidden></div>
+
+    <section class="portal-welcome">
+      <div>
+        <p class="welcome-saudacao" id="saudacao">Olá!</p>
+        <h1 class="welcome-titulo" id="welcome-titulo">Seu veículo</h1>
+        <p class="text-secondary" id="veiculo-resumo">—</p>
+        <p class="text-secondary km-atual" id="km-atual">—</p>
+      </div>
+      <span class="placa-badge" id="placa-display">—</span>
+    </section>
+
+    <section id="alertas-banner" class="alertas-banner" hidden></section>
+
+    <section class="modulos-grid" id="modulos-grid"></section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2 style="font-size:1.125rem;">Dados do veículo</h2>
+        <button id="btn-editar-veiculo" class="btn btn-secondary btn-sm">Editar</button>
+      </div>
+      <div id="veiculo-detalhes" class="veiculo-detalhes"></div>
+    </section>
+  </main>
+
+  <!-- Modal Veículo -->
+  <div id="modal-veiculo" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Veículo</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="form-veiculo">
+        <div class="form-group">
+          <label for="vei-modelo">Modelo</label>
+          <input type="text" id="vei-modelo" placeholder="Honda Civic">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vei-ano">Ano</label>
+            <input type="number" id="vei-ano" min="1900" max="2099">
+          </div>
+          <div class="form-group">
+            <label for="vei-cor">Cor</label>
+            <input type="text" id="vei-cor" placeholder="Prata">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vei-renavam">Renavam</label>
+            <input type="text" id="vei-renavam">
+          </div>
+          <div class="form-group">
+            <label for="vei-medidas">Medidas dos pneus</label>
+            <input type="text" id="vei-medidas" placeholder="195/55 R16">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vei-ipva">Vencimento IPVA</label>
+            <input type="date" id="vei-ipva">
+          </div>
+          <div class="form-group">
+            <label for="vei-cidade">Cidade / UF</label>
+            <div class="form-row" style="gap:0.5rem;">
+              <input type="text" id="vei-cidade" placeholder="Cidade" style="flex:2">
+              <input type="text" id="vei-uf" placeholder="UF" maxlength="2" style="flex:1">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vei-chassi">Chassi (opcional)</label>
+          <input type="text" id="vei-chassi">
+        </div>
+        <div class="form-group">
+          <label for="vei-obs">Observações</label>
+          <textarea id="vei-obs" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    AutoGaragem — Portal de manutenção e histórico automotivo
+  </footer>
+
+  <script type="module" src="js/portal.js"></script>
+</body>
+</html>

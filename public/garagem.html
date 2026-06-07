@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Garagem — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a href="garagem.html" class="logo">
+        <span>🚗</span> AutoGaragem
+      </a>
+      <div class="header-actions">
+        <span class="text-secondary" id="usuario-nome"></span>
+        <button id="btn-sair" class="btn btn-secondary btn-sm">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="portal-welcome">
+      <div>
+        <p class="welcome-saudacao">Minha garagem</p>
+        <h1 class="welcome-titulo">Seus veículos</h1>
+        <p class="text-secondary">Selecione um veículo para abrir o portal ou adicione um novo carro.</p>
+      </div>
+      <button id="btn-adicionar" class="btn btn-primary">+ Adicionar veículo</button>
+    </section>
+
+    <div id="garagem-error" class="error-msg" hidden></div>
+
+    <div id="garagem-vazia" class="card garagem-vazia" hidden>
+      <p>Nenhum veículo cadastrado ainda.</p>
+      <p class="text-secondary">Adicione a placa do seu carro para começar a registrar manutenções, abastecimentos e muito mais.</p>
+    </div>
+    <div id="garagem-lista" class="garagem-lista"></div>
+  </main>
+
+  <div id="modal-adicionar" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Adicionar veículo</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="form-adicionar">
+        <div class="form-group">
+          <label for="nova-placa">Placa *</label>
+          <input type="text" id="nova-placa" class="placa-input" placeholder="ABC-1234" maxlength="8" autocomplete="off" required>
+        </div>
+        <div class="form-group">
+          <label for="novo-apelido">Apelido (opcional)</label>
+          <input type="text" id="novo-apelido" placeholder="Ex: Carro da família">
+        </div>
+        <div class="form-group">
+          <label for="novo-modelo">Modelo (opcional)</label>
+          <input type="text" id="novo-modelo" placeholder="Honda Civic">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Adicionar à garagem</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/garagem.js"></script>
+</body>
+</html>

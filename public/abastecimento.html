@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abastecimento — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a href="portal.html" class="logo"><span>🚗</span> AutoGaragem</a>
+    </div>
+  </header>
+  <main class="container">
+    <a href="portal.html" class="back-link">← Voltar ao portal</a>
+    <div class="modulo-page-header">
+      <h1>⛽ Abastecimento</h1>
+      <p class="text-secondary">Registre abastecimentos e acompanhe gastos e consumo</p>
+    </div>
+    <section class="card" id="abast-resumo"></section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Novo abastecimento</h2>
+      <form id="form-abast">
+        <div class="form-row">
+          <div class="form-group"><label>KM</label><input type="number" id="ab-km" min="0" required></div>
+          <div class="form-group"><label>Litros</label><input type="number" id="ab-litros" min="0.1" step="0.01" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Valor total (R$)</label><input type="number" id="ab-valor" min="0.01" step="0.01" required></div>
+          <div class="form-group"><label>Combustível</label>
+            <select id="ab-tipo"><option value="gasolina">Gasolina</option><option value="etanol">Etanol</option><option value="diesel">Diesel</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Posto (opcional)</label><input type="text" id="ab-posto"></div>
+        <button type="submit" class="btn btn-primary">Registrar</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Histórico</h2>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>KM</th><th>Litros</th><th>Valor</th><th>Posto</th></tr></thead><tbody id="abast-tbody"></tbody></table></div>
+    </section>
+  </main>
+  <footer>AutoGaragem</footer>
+  <script type="module" src="js/abastecimento.js"></script>
+</body>
+</html>

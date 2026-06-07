@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNH — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header"><div class="container"><a href="portal.html" class="logo"><span>🚗</span> AutoGaragem</a></div></header>
+  <main class="container">
+    <a href="portal.html" class="back-link">← Voltar ao portal</a>
+    <div class="modulo-page-header"><h1>🪪 CNH / Motoristas</h1><p class="text-secondary">Controle de validade da habilitação da sua conta</p></div>
+
+    <section id="cnh-orfas-section" class="card orfas-section" hidden>
+      <div class="orfas-header">
+        <div>
+          <h2 style="font-size:1.125rem;">Importar CNHs do sistema anterior</h2>
+          <p class="text-secondary">Habilitações cadastradas antes das contas, ainda sem dono.</p>
+        </div>
+        <button id="btn-importar-todas-cnh" type="button" class="btn btn-secondary btn-sm">Importar todas</button>
+      </div>
+      <div id="cnh-orfas-lista" class="garagem-lista"></div>
+    </section>
+
+    <section class="card" id="cnh-resumo"></section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Cadastrar CNH</h2>
+      <form id="form-cnh">
+        <div class="form-row">
+          <div class="form-group"><label>Nº registro</label><input type="text" id="cnh-num" required></div>
+          <div class="form-group"><label>Nome</label><input type="text" id="cnh-nome" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Categoria</label><input type="text" id="cnh-cat" placeholder="AB" required maxlength="5"></div>
+          <div class="form-group"><label>CPF (opcional)</label><input type="text" id="cnh-cpf"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Validade</label><input type="date" id="cnh-val" required></div>
+          <div class="form-group"><label>Emissão (opcional)</label><input type="date" id="cnh-emissao"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2 style="font-size:1.125rem;margin-bottom:1rem;">Motoristas</h2>
+      <div class="table-wrap"><table><thead><tr><th>Nome</th><th>Cat.</th><th>Registro</th><th>Validade</th><th>Status</th></tr></thead><tbody id="cnh-tbody"></tbody></table></div>
+    </section>
+  </main>
+  <footer>AutoGaragem</footer>
+  <script type="module" src="js/cnh.js"></script>
+</body>
+</html>

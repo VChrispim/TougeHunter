@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pressão dos Pneus — AutoGaragem</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <a href="portal.html" class="logo">
+        <span>🚗</span> AutoGaragem
+      </a>
+      <div class="header-actions">
+        <a href="portal.html" class="btn btn-secondary btn-sm">← Portal</a>
+        <button id="btn-nova-calibracao" class="btn btn-primary btn-sm">Nova calibração</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="dashboard-error" class="error-msg" hidden></div>
+
+    <section class="veiculo-header">
+      <div>
+        <span class="placa-badge" id="placa-display">—</span>
+        <p id="veiculo-info" class="text-secondary" style="margin-top: 0.5rem;">—</p>
+        <p class="text-secondary" style="font-size: 0.875rem; margin-top: 0.25rem;">
+          Última calibração: <span id="ultima-atualizacao">—</span>
+          · KM: <span id="ultima-km">—</span>
+        </p>
+      </div>
+      <button id="btn-editar-veiculo" class="btn btn-secondary btn-sm">Editar veículo</button>
+    </section>
+
+    <section id="pneus-grid" class="pneus-grid"></section>
+
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="font-size: 1.125rem;">Estatísticas</h2>
+        <button id="btn-historico-geral" class="btn btn-secondary btn-sm">Ver histórico</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-total">—</span>
+          <span class="stat-label">Calibrações</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-media">—</span>
+          <span class="stat-label">Média vazamento</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-alertas">—</span>
+          <span class="stat-label">Alertas</span>
+        </div>
+      </div>
+      <div id="alertas-list"></div>
+    </section>
+  </main>
+
+  <!-- Modal Calibracao -->
+  <div id="modal-calibragem" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3>Nova calibração</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+
+      <div class="step-indicator">
+        <span class="step active" data-step="1">1. KM</span>
+        <span class="step" data-step="2">2. Dianteira</span>
+        <span class="step" data-step="3">3. Traseira</span>
+        <span class="step" data-step="4">4. Confirmar</span>
+      </div>
+
+      <form id="form-calibragem">
+        <!-- Passo 1 -->
+        <div class="calibracao-passo" data-passo="1">
+          <p class="passo-descricao">Os 4 pneus são calibrados juntos, na mesma quilometragem.</p>
+          <div class="form-group">
+            <label for="cal-km">Quilometragem atual</label>
+            <input type="number" id="cal-km" min="0" step="1" required>
+            <small id="cal-km-hint" class="text-secondary"></small>
+          </div>
+        </div>
+
+        <!-- Passo 2: Dianteira -->
+        <div class="calibracao-passo" data-passo="2" hidden>
+          <p class="passo-descricao">
+            Na máquina, selecione a pressão desejada do eixo dianteiro. Ao calibrar cada pneu, anote o que aparecia no painel.
+          </p>
+          <div class="eixo-form-block">
+            <h4 class="eixo-form-titulo">Pressão que estava</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cal-de-antes">DE — Esquerdo (PSI)</label>
+                <input type="number" id="cal-de-antes" min="10" max="100" step="0.5" required>
+              </div>
+              <div class="form-group">
+                <label for="cal-dd-antes">DD — Direito (PSI)</label>
+                <input type="number" id="cal-dd-antes" min="10" max="100" step="0.5" required>
+              </div>
+            </div>
+          </div>
+          <div class="eixo-form-block">
+            <h4 class="eixo-form-titulo">Pressão desejada (mesma para DE e DD)</h4>
+            <div class="form-group">
+              <label for="cal-dianteira-desejada">Selecionada na máquina (PSI)</label>
+              <input type="number" id="cal-dianteira-desejada" min="10" max="100" step="0.5" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passo 3: Traseira -->
+        <div class="calibracao-passo" data-passo="3" hidden>
+          <p class="passo-descricao">
+            Mesmo processo para o eixo traseiro. A pressão desejada pode ser diferente da dianteira (ex: 36 traseira, 38 dianteira).
+          </p>
+          <div class="eixo-form-block">
+            <h4 class="eixo-form-titulo">Pressão que estava</h4>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cal-te-antes">TE — Esquerdo (PSI)</label>
+                <input type="number" id="cal-te-antes" min="10" max="100" step="0.5" required>
+              </div>
+              <div class="form-group">
+                <label for="cal-td-antes">TD — Direito (PSI)</label>
+                <input type="number" id="cal-td-antes" min="10" max="100" step="0.5" required>
+              </div>
+            </div>
+          </div>
+          <div class="eixo-form-block">
+            <h4 class="eixo-form-titulo">Pressão desejada (mesma para TE e TD)</h4>
+            <div class="form-group">
+              <label for="cal-traseira-desejada">Selecionada na máquina (PSI)</label>
+              <input type="number" id="cal-traseira-desejada" min="10" max="100" step="0.5" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passo 4: Confirmar -->
+        <div class="calibracao-passo" data-passo="4" hidden>
+          <p class="passo-descricao">Confira os dados antes de salvar.</p>
+          <div id="cal-resumo" class="cal-resumo"></div>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="cal-obs">Observações (opcional)</label>
+            <textarea id="cal-obs" rows="2" placeholder="Ex: Calibragem no posto, pneus frios"></textarea>
+          </div>
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="cal-referencia">
+              Esta é minha calibragem de referência
+            </label>
+            <small class="text-secondary">Marque ao trocar pneus ou recalibrar do zero. As próximas medições serão comparadas com esta.</small>
+          </div>
+        </div>
+
+        <div id="cal-error" class="error-msg" hidden></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-calibracao-voltar" class="btn btn-secondary" hidden>Voltar</button>
+          <button type="button" id="btn-calibracao-proximo" class="btn btn-primary">Próximo</button>
+          <button type="button" id="btn-calibracao-concluido" class="btn btn-primary" hidden>Concluído</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Histórico -->
+  <div id="modal-historico" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 id="hist-titulo">Histórico</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="hist-thead"></thead>
+          <tbody id="hist-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Veículo -->
+  <div id="modal-veiculo" class="modal" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Editar Veículo</h3>
+        <button class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <form id="form-veiculo">
+        <div class="form-group">
+          <label for="vei-modelo">Modelo</label>
+          <input type="text" id="vei-modelo" placeholder="Honda Civic">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="vei-ano">Ano</label>
+            <input type="number" id="vei-ano" min="1900" max="2099">
+          </div>
+          <div class="form-group">
+            <label for="vei-cor">Cor</label>
+            <input type="text" id="vei-cor" placeholder="Prata">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="vei-obs">Observações</label>
+          <textarea id="vei-obs" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Salvar</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    AutoGaragem — Módulo de pressão dos pneus
+  </footer>
+
+  <script type="module" src="js/pressao.js"></script>
+</body>
+</html>
